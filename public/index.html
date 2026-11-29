@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celena Tours</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1b4f;--sub:#565a80;--bg:#eef1f8;--card:#fff;--line:#cdd3e6;--sun:#f4c95d;--teal:#0f8f82;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e9e8fa;--sub:#a5a9cf;--bg:#0d0e2b;--card:#17194a;--line:#2e3270;--teal:#4fd6c6;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#e9e8fa;--sub:#a5a9cf;--bg:#0d0e2b;--card:#17194a;--line:#2e3270;--teal:#4fd6c6;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box}[hidden]{display:none!important}.cfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--sun);color:#1d1b4f;border:2px solid #1d1b4f;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}.chat{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:21;width:min(380px,calc(100vw - 32px));height:min(70vh,520px);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}.chead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1d1b4f;color:#fff;font-weight:800}.chead button{background:none;border:0;color:#fff;font:inherit;font-size:1.4rem;cursor:pointer}.chead select{width:auto;max-width:72%;font-weight:700}.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.m{max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}.m.u{align-self:flex-end;background:var(--sun);color:#1d1b4f}.m.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}.cin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.cin input{flex:1}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#14123a 0%,#2b2368 60%,#5a3a7a 100%);color:#fff;padding:18px 16px 56px}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.in{position:relative;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.brand svg{width:38px;height:38px}.top{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.menu{display:flex;gap:4px;margin-left:auto;order:2}.menu button{background:none;border:0;color:#d9d6f5;font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}.menu button[aria-current=page]{background:#fff;color:#1d1b4f}.auth{display:flex;gap:8px;align-items:center;order:3;font-size:.9rem}.auth button{font:inherit;font-weight:600;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid #fff;background:none;color:#fff}.auth .solid{background:var(--sun);border-color:var(--sun);color:#1d1b4f}@media (max-width:640px){.menu{order:4;width:100%;margin-left:0;overflow-x:auto}.auth{margin-left:auto}}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1;font-weight:800;margin:36px 0 8px;letter-spacing:-.03em;max-width:12ch}
+.lead{margin:0;max-width:46ch;color:#d9d6f5}
+.wrap{max-width:860px;margin:-34px auto 0;padding:0 16px 48px;position:relative}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.tabs{display:flex;border-bottom:2px solid var(--ink)}
+.tabs button{flex:1;background:none;border:0;color:var(--sub);font:inherit;font-weight:600;padding:12px 6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
+.search{padding:16px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.search label{display:grid;gap:4px;font-size:.85rem;color:var(--sub);font-weight:600}
+select,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.route{grid-column:1/-1;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.route #f-from{padding-right:26px}.route #f-to{padding-left:26px}
+.swap{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:2;width:34px;height:34px;display:grid;place-items:center;padding:0;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:50%;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.swap:hover{background:var(--sun);color:#1d1b4f;border-color:var(--sun)}
+.swap svg{transition:transform .25s}.swap:active svg{transform:rotate(180deg)}
+.go,.pick{background:var(--sun);color:#1d1b4f;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+.go{grid-column:1/-1;font-size:1.05rem}
+.note{margin:14px 0 0;background:var(--sun);color:#1d1b4f;border-radius:8px;padding:8px 12px;font-size:.9rem;font-weight:600}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;gap:10px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:1.3rem}
+.bar select{width:auto}
+.ticket{display:grid;grid-template-columns:1fr auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.main{padding:14px 16px}
+.air{font-size:.85rem;color:var(--sub);font-weight:600}
+.leg{display:flex;align-items:center;gap:10px;margin:6px 0}
+.t{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.t small{font-size:.7rem;color:var(--sub);font-weight:600}
+.line{flex:1;border-top:2px dotted var(--line);text-align:center;min-width:50px}
+.line span{position:relative;top:-.8em;background:var(--card);padding:0 6px;font-size:.78rem;color:var(--sub)}
+.codes{display:flex;justify-content:space-between;font-size:.85rem;color:var(--sub)}
+.direct{color:var(--teal);font-weight:600}
+.name{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.stub{border-left:2px dashed var(--line);padding:14px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-width:150px}
+.price{font-size:1.7rem;font-weight:800}
+.price small{display:block;font-size:.72rem;color:var(--sub);font-weight:600;text-align:center}
+.empty{padding:28px;text-align:center;color:var(--sub);border:2px dashed var(--line);border-radius:14px}
+dialog{border:2px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(5,5,25,.6)}
+dialog h3{margin:0 0 4px}
+dialog .row{display:grid;gap:10px;margin:14px 0}
+.err{color:#c92a2a;font-size:.85rem;min-height:1.2em}
+.actions{display:flex;gap:10px;justify-content:flex-end}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px 16px;font:inherit;cursor:pointer}
+.ref{font-size:1.8rem;font-weight:800;letter-spacing:.04em;margin:8px 0}
+@media (max-width:560px){.route{grid-template-columns:1fr}.route #f-from,.route #f-to{padding:10px 48px 10px 10px}.swap{left:auto;right:10px;bottom:auto;top:50%;transform:translateY(-50%)}.swap svg{transform:rotate(90deg)}.swap:active svg{transform:rotate(270deg)}.search{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;justify-content:space-between}}
+dialog{max-height:90vh;overflow:auto}.pm{display:grid;gap:8px;margin:12px 0}.pm label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;font-weight:600}.pm input{width:auto}.pm label:has(input:checked){border-color:var(--teal);background:var(--bg)}.sum{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:4px;font-size:.92rem;margin-top:10px}.sum div{display:flex;justify-content:space-between;gap:10px}.sum .tot{font-weight:800;font-size:1.05rem;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}.warn{font-size:.82rem;color:var(--sub);background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}.pm2{display:grid;gap:10px;margin:10px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cal{position:absolute;z-index:30;width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:6px}
+.cal .hd button{width:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;cursor:pointer}
+.cal .hd button:disabled{opacity:.35;cursor:default}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .w{font-size:.72rem;color:var(--sub);text-align:center}
+.cal .d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;padding:2px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;width:auto}
+.cal .d small{font-size:.66rem;color:var(--sub)}
+.cal .d:hover:not(:disabled){border-color:var(--teal);background:var(--bg)}
+.cal .d:disabled{opacity:.35;cursor:default}
+.cal .d.low small{color:var(--teal);font-weight:800}
+.cal .d.sel{background:var(--teal);color:var(--bg)}.cal .d.sel small{color:var(--bg)}
+.cal .d:hover:not(:disabled)::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#1d1b4f;color:#fff;padding:4px 8px;border-radius:6px;font-size:.75rem;white-space:nowrap;z-index:2;pointer-events:none}
+.cal .ft{font-size:.72rem;color:var(--sub);margin-top:8px}
+.sug{position:absolute;z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;padding:8px 10px;cursor:pointer}
+.sug button:hover{background:var(--bg)}.sug b{color:var(--teal)}.sug small{display:block;color:var(--sub);font-size:.74rem}
+.cno{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}.cno b{font-size:1.15rem;letter-spacing:.04em;color:var(--teal)}
+.hh{margin:18px 0 6px;border-top:1px solid var(--line);padding-top:14px}
+.bk{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:grid;gap:3px;color:var(--ink);font-size:.9rem}.bk .bt{display:flex;justify-content:space-between;gap:8px}.bk .seg{font-size:.85rem;color:var(--sub)}
+.badge{font-size:.72rem;border-radius:999px;padding:2px 8px;border:1px solid var(--line)}
+.ok{color:var(--teal);font-size:.9rem;min-height:1em}
+.del{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}#pdw{display:grid;gap:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="bg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><mask id="bm"><rect width="800" height="300" fill="#fff"/><circle cx="660" cy="70" r="62" fill="#000"/></mask></defs>
+    <circle cx="620" cy="90" r="78" fill="#f4c95d" opacity=".9" mask="url(#bm)"/>
+    <g fill="#fff" opacity=".7"><circle cx="90" cy="50" r="1.6"/><circle cx="240" cy="95" r="1.2"/><circle cx="400" cy="40" r="1.8"/><circle cx="520" cy="150" r="1.2"/><circle cx="150" cy="170" r="1.4"/><circle cx="740" cy="200" r="1.6"/><circle cx="330" cy="200" r="1.2"/></g>
+    <path d="M-20 270 Q300 90 820 230" fill="none" stroke="#4fd6c6" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+  </svg>
+  <div class="in">
+    <div class="top"><div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="lm"><rect width="40" height="40" fill="#fff"/><circle cx="26" cy="15" r="11" fill="#000"/></mask></defs><circle cx="20" cy="18" r="15" fill="#f4c95d" mask="url(#lm)"/><path d="M5 33 Q20 24 36 30" stroke="#4fd6c6" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+      Celena Tours
+    </div>
+    <nav class='menu' aria-label='Main'><button id='tab-flights' aria-current='page' data-t='flights' type='button'>Flights</button><button id='tab-hotels' data-t='hotels' type='button'>Hotels</button><button id='tab-cars' data-t='cars' type='button'>Car rental</button></nav>
+    <div class='auth' id='auth'></div></div>
+    <h1>Go somewhere worth the trip</h1>
+    <p class="lead">Search flights, hotels and rental cars in one place, then book in a few taps.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="panel">
+    <div class="search" id="p-flights">
+      <div class="route">
+        <label>From<input id="f-from" type="text" autocomplete="off" placeholder="City or airport code" aria-label="From"></label>
+        <label>To<input id="f-to" type="text" autocomplete="off" placeholder="City or airport code" aria-label="To"></label>
+        <button class="swap" id="swap" type="button" title="Swap airports" aria-label="Swap airports"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
+      </div>
+      <label>Departure date<input id="f-date" type="text" readonly inputmode="none" placeholder="Pick a date" autocomplete="off" style="cursor:pointer"></label>
+      <label>Passengers<select id="f-pax"></select></label>
+      <button class="go" data-run="flights" type="button">Search flights</button>
+    </div>
+    <div class="search" id="p-hotels" hidden>
+      <label>City<select id="h-city"></select></label>
+      <label>Guests<select id="h-guests"></select></label>
+      <label>Check-in<input id="h-in" type="date"></label>
+      <label>Check-out<input id="h-out" type="date"></label>
+      <button class="go" data-run="hotels" type="button">Search hotels</button>
+    </div>
+    <div class="search" id="p-cars" hidden>
+      <label>Pick-up city<select id="c-city"></select></label>
+      <label>Car type<select id="c-type"></select></label>
+      <label>Pick-up date<input id="c-in" type="date"></label>
+      <label>Return date<input id="c-out" type="date"></label>
+      <button class="go" data-run="cars" type="button">Search cars</button>
+    </div>
+  </div>
+  <div class="note">Sample data: these results and prices are made up. Live Galileo fares come once your Travelport access is approved.</div>
+
+  <div class="bar" id="bar" hidden>
+    <h2 id="title"></h2>
+    <label class="air">Sort by <select id="sort"></select></label>
+  </div>
+  <div id="results"></div>
+</main>
+
+<button class='cfab' id='cfab' type='button' hidden>Ask Celena</button>
+<section class='chat' id='chat' aria-label='Travel assistant' hidden><div class='chead'><select id='cag' aria-label='Choose an assistant'></select><button id='cclose' type='button' aria-label='Close chat'>×</button></div><div class='msgs' id='msgs' aria-live='polite'></div><div class='cin'><input id='cq' placeholder='Ask about a trip…' aria-label='Your message'><button class='pick' id='csend' type='button'>Send</button></div></section>
+<dialog id="dlg"></dialog>
+
+<script>
+const AP={AMM:["Amman",31.72,35.99],DXB:["Dubai",25.25,55.36],IST:["Istanbul",41.26,28.74],LHR:["London",51.47,-0.45],CAI:["Cairo",30.12,31.41],DOH:["Doha",25.27,51.61],CDG:["Paris",49.01,2.55],FRA:["Frankfurt",50.03,8.57],JFK:["New York",40.64,-73.78],JED:["Jeddah",21.68,39.16]};
+'RUH|Riyadh|24.96|46.70;DMM|Dammam|26.47|49.80;MED|Medina|24.55|39.70;AUH|Abu Dhabi|24.43|54.65;SHJ|Sharjah|25.33|55.52;KWI|Kuwait City|29.23|47.97;BAH|Manama|26.27|50.63;MCT|Muscat|23.59|58.28;BGW|Baghdad|33.26|44.23;EBL|Erbil|36.24|43.96;BEY|Beirut|33.82|35.49;AQJ|Aqaba|29.61|35.02;TLV|Tel Aviv|32.01|34.89;AYT|Antalya|36.90|30.80;ESB|Ankara|40.13|32.99;IKA|Tehran|35.42|51.15;HRG|Hurghada|27.18|33.80;SSH|Sharm El Sheikh|27.98|34.39;LXR|Luxor|25.67|32.71;CMN|Casablanca|33.37|-7.59;RAK|Marrakech|31.61|-8.04;ALG|Algiers|36.69|3.22;TUN|Tunis|36.85|10.23;LOS|Lagos|6.58|3.32;ACC|Accra|5.61|-0.17;ADD|Addis Ababa|8.98|38.80;NBO|Nairobi|-1.32|36.93;DAR|Dar es Salaam|-6.88|39.20;ZNZ|Zanzibar|-6.22|39.22;JNB|Johannesburg|-26.14|28.25;CPT|Cape Town|-33.97|18.60;MRU|Mauritius|-20.43|57.68;DKR|Dakar|14.74|-17.49;KGL|Kigali|-1.97|30.14;EBB|Entebbe|0.04|32.44;LUN|Lusaka|-15.33|28.45;HRE|Harare|-17.93|31.09;WDH|Windhoek|-22.48|17.46;TNR|Antananarivo|-18.80|47.48;SEZ|Seychelles|-4.67|55.52;MAN|Manchester|53.35|-2.27;EDI|Edinburgh|55.95|-3.37;DUB|Dublin|53.43|-6.25;AMS|Amsterdam|52.31|4.76;BRU|Brussels|50.90|4.48;LUX|Luxembourg|49.63|6.20;ZRH|Zurich|47.46|8.55;GVA|Geneva|46.24|6.11;VIE|Vienna|48.11|16.57;MUC|Munich|48.35|11.79;BER|Berlin|52.37|13.50;HAM|Hamburg|53.63|9.99;DUS|Düsseldorf|51.29|6.77;CPH|Copenhagen|55.62|12.65;ARN|Stockholm|59.65|17.92;OSL|Oslo|60.19|11.10;HEL|Helsinki|60.32|24.96;KEF|Reykjavik|63.99|-22.61;MAD|Madrid|40.49|-3.57;BCN|Barcelona|41.30|2.08;AGP|Málaga|36.67|-4.50;PMI|Palma|39.55|2.74;LIS|Lisbon|38.77|-9.13;OPO|Porto|41.24|-8.68;FCO|Rome|41.80|12.24;MXP|Milan|45.63|8.72;VCE|Venice|45.51|12.35;NAP|Naples|40.89|14.29;NCE|Nice|43.66|7.22;ATH|Athens|37.94|23.94;SKG|Thessaloniki|40.52|22.97;WAW|Warsaw|52.17|20.97;PRG|Prague|50.10|14.26;BUD|Budapest|47.44|19.26;OTP|Bucharest|44.57|26.08;SOF|Sofia|42.70|23.41;BEG|Belgrade|44.82|20.31;ZAG|Zagreb|45.74|16.07;SJJ|Sarajevo|43.82|18.33;TIA|Tirana|41.41|19.72;LCA|Larnaca|34.88|33.62;MLA|Malta|35.86|14.48;SVO|Moscow|55.97|37.41;LED|Saint Petersburg|59.80|30.26;KBP|Kyiv|50.35|30.89;TBS|Tbilisi|41.67|44.95;EVN|Yerevan|40.15|44.40;GYD|Baku|40.47|50.05;TAS|Tashkent|41.26|69.28;ALA|Almaty|43.35|77.04;DEL|Delhi|28.56|77.10;BOM|Mumbai|19.09|72.87;BLR|Bengaluru|13.20|77.71;MAA|Chennai|12.99|80.17;HYD|Hyderabad|17.24|78.43;CCU|Kolkata|22.65|88.45;COK|Kochi|10.15|76.40;CMB|Colombo|7.18|79.88;MLE|Malé|4.19|73.53;KHI|Karachi|24.91|67.16;LHE|Lahore|31.52|74.40;ISB|Islamabad|33.55|72.83;DAC|Dhaka|23.84|90.40;KTM|Kathmandu|27.70|85.36;BKK|Bangkok|13.69|100.75;HKT|Phuket|8.11|98.32;SIN|Singapore|1.36|103.99;KUL|Kuala Lumpur|2.74|101.70;CGK|Jakarta|-6.13|106.66;DPS|Bali|-8.75|115.17;MNL|Manila|14.51|121.02;SGN|Ho Chi Minh City|10.82|106.66;HAN|Hanoi|21.22|105.81;HKG|Hong Kong|22.31|113.91;PEK|Beijing|40.08|116.58;PVG|Shanghai|31.14|121.81;CAN|Guangzhou|23.39|113.30;CTU|Chengdu|30.58|103.95;ICN|Seoul|37.46|126.44;NRT|Tokyo|35.77|140.39;KIX|Osaka|34.43|135.24;TPE|Taipei|25.08|121.23;ULN|Ulaanbaatar|47.84|106.77;LAX|Los Angeles|33.94|-118.41;SFO|San Francisco|37.62|-122.38;SEA|Seattle|47.45|-122.31;LAS|Las Vegas|36.08|-115.15;DEN|Denver|39.86|-104.67;DFW|Dallas|32.90|-97.04;IAH|Houston|29.98|-95.34;ORD|Chicago|41.98|-87.91;ATL|Atlanta|33.64|-84.43;MIA|Miami|25.79|-80.29;MCO|Orlando|28.43|-81.31;BOS|Boston|42.36|-71.01;IAD|Washington|38.95|-77.46;PHL|Philadelphia|39.87|-75.24;DTW|Detroit|42.21|-83.35;YYZ|Toronto|43.68|-79.61;YUL|Montréal|45.47|-73.74;YVR|Vancouver|49.19|-123.18;MEX|Mexico City|19.44|-99.07;CUN|Cancún|21.04|-86.87;PTY|Panama City|9.07|-79.38;BOG|Bogotá|4.70|-74.15;LIM|Lima|-12.02|-77.11;SCL|Santiago|-33.39|-70.79;EZE|Buenos Aires|-34.82|-58.54;GRU|São Paulo|-23.43|-46.47;GIG|Rio de Janeiro|-22.81|-43.25;HAV|Havana|22.99|-82.41;SYD|Sydney|-33.95|151.18;MEL|Melbourne|-37.67|144.84;BNE|Brisbane|-27.38|153.12;PER|Perth|-31.94|115.97;AKL|Auckland|-37.01|174.79'.split(';').forEach(s=>{const p=s.split('|');AP[p[0]]=[p[1],+p[2],+p[3]]});
+'MHD|Mashhad|36.23|59.64;DAM|Damascus|33.41|36.52;BSR|Basra|30.55|47.66;SLL|Salalah|17.04|54.09;TIF|Taif|21.48|40.54;AHB|Abha|18.24|42.66;TUU|Tabuk|28.37|36.62;AAN|Al Ain|24.26|55.61;HBE|Alexandria|30.92|29.70;ASW|Aswan|23.96|32.82;DJE|Djerba|33.88|10.78;ORN|Oran|35.62|-0.62;TNG|Tangier|35.73|-5.92;AGA|Agadir|30.33|-9.41;FEZ|Fez|33.93|-4.98;TIP|Tripoli|32.66|13.16;KRT|Khartoum|15.59|32.55;ABV|Abuja|9.01|7.26;DLA|Douala|4.01|9.72;ABJ|Abidjan|5.26|-3.93;LAD|Luanda|-8.86|13.23;FIH|Kinshasa|-4.39|15.44;MPM|Maputo|-25.92|32.57;DUR|Durban|-29.97|30.95;MBA|Mombasa|-4.03|39.59;JRO|Kilimanjaro|-3.43|37.07;JIB|Djibouti|11.55|43.16;RUN|Réunion|-20.89|55.51;FRU|Bishkek|43.06|74.48;NQZ|Astana|51.02|71.47;DYU|Dushanbe|38.54|68.82;ASB|Ashgabat|37.99|58.36;BHX|Birmingham|52.45|-1.75;GLA|Glasgow|55.87|-4.43;BFS|Belfast|54.66|-6.22;STR|Stuttgart|48.69|9.22;CGN|Cologne|50.87|7.14;BSL|Basel|47.59|7.53;SZG|Salzburg|47.79|13.00;LYS|Lyon|45.73|5.09;MRS|Marseille|43.44|5.22;TLS|Toulouse|43.63|1.37;BIO|Bilbao|43.30|-2.91;SVQ|Seville|37.42|-5.90;VLC|Valencia|39.49|-0.48;ALC|Alicante|38.28|-0.56;TFS|Tenerife|28.04|-16.57;LPA|Gran Canaria|27.93|-15.39;IBZ|Ibiza|38.87|1.37;FAO|Faro|37.01|-7.97;FNC|Funchal|32.69|-16.77;TRN|Turin|45.20|7.65;BLQ|Bologna|44.53|11.29;CTA|Catania|37.47|15.07;PMO|Palermo|38.18|13.10;HER|Heraklion|35.34|25.18;RHO|Rhodes|36.41|28.09;CFU|Corfu|39.60|19.91;JTR|Santorini|36.40|25.48;SPU|Split|43.54|16.30;DBV|Dubrovnik|42.56|18.27;LJU|Ljubljana|46.22|14.46;SKP|Skopje|41.96|21.62;KRK|Kraków|50.08|19.78;GDN|Gdańsk|54.38|18.47;RIX|Riga|56.92|23.97;VNO|Vilnius|54.63|25.29;TLL|Tallinn|59.41|24.83;MSQ|Minsk|53.88|28.03;BTS|Bratislava|48.17|17.21;GOT|Gothenburg|57.66|12.28;BGO|Bergen|60.29|5.22;TOS|Tromsø|69.68|18.92;KZN|Kazan|55.61|49.28;AER|Sochi|43.45|39.96;ADB|Izmir|38.29|27.16;BJV|Bodrum|37.25|27.67;DLM|Dalaman|36.71|28.79;TZX|Trabzon|40.99|39.79;AMD|Ahmedabad|23.08|72.63;GOI|Goa|15.38|73.83;JAI|Jaipur|26.82|75.81;PNQ|Pune|18.58|73.92;TRV|Thiruvananthapuram|8.48|76.92;PEW|Peshawar|33.99|71.51;CGP|Chittagong|22.25|91.81;RGN|Yangon|16.91|96.13;REP|Siem Reap|13.41|103.81;PNH|Phnom Penh|11.55|104.84;VTE|Vientiane|17.99|102.56;CNX|Chiang Mai|18.77|98.96;USM|Koh Samui|9.55|100.06;PEN|Penang|5.30|100.28;BKI|Kota Kinabalu|5.94|116.05;SUB|Surabaya|-7.38|112.79;JOG|Yogyakarta|-7.79|110.43;CEB|Cebu|10.31|123.98;DAD|Da Nang|16.04|108.20;CXR|Nha Trang|12.23|109.19;PQC|Phu Quoc|10.17|103.99;SZX|Shenzhen|22.64|113.81;CKG|Chongqing|29.72|106.64;XIY|Xi’an|34.45|108.75;HGH|Hangzhou|30.23|120.43;WUH|Wuhan|30.78|114.21;TAO|Qingdao|36.27|120.37;DLC|Dalian|38.97|121.54;KMG|Kunming|25.10|102.93;HAK|Haikou|19.93|110.46;SYX|Sanya|18.30|109.41;XMN|Xiamen|24.54|118.13;PUS|Busan|35.18|128.94;CJU|Jeju|33.51|126.49;FUK|Fukuoka|33.59|130.45;CTS|Sapporo|42.78|141.69;OKA|Okinawa|26.20|127.65;NGO|Nagoya|34.86|136.81;KHH|Kaohsiung|22.58|120.35;MFM|Macau|22.15|113.59;MSP|Minneapolis|44.88|-93.22;STL|St. Louis|38.75|-90.37;CLT|Charlotte|35.21|-80.94;TPA|Tampa|27.98|-82.53;FLL|Fort Lauderdale|26.07|-80.15;MSY|New Orleans|29.99|-90.26;BNA|Nashville|36.12|-86.68;AUS|Austin|30.19|-97.67;PHX|Phoenix|33.43|-112.01;SLC|Salt Lake City|40.79|-111.98;SAN|San Diego|32.73|-117.19;PDX|Portland|45.59|-122.60;HNL|Honolulu|21.32|-157.92;ANC|Anchorage|61.17|-150.00;BWI|Baltimore|39.18|-76.67;YYC|Calgary|51.11|-114.02;YEG|Edmonton|53.31|-113.58;YOW|Ottawa|45.32|-75.67;GDL|Guadalajara|20.52|-103.31;MTY|Monterrey|25.78|-100.11;SJD|Los Cabos|23.15|-109.72;PVR|Puerto Vallarta|20.68|-105.25;SJO|San José|9.99|-84.21;SAL|San Salvador|13.44|-89.06;GUA|Guatemala City|14.58|-90.53;SDQ|Santo Domingo|18.43|-69.67;PUJ|Punta Cana|18.57|-68.36;SJU|San Juan|18.44|-66.00;MBJ|Montego Bay|18.50|-77.91;NAS|Nassau|25.04|-77.47;BGI|Bridgetown|13.07|-59.49;POS|Port of Spain|10.60|-61.34;UIO|Quito|-0.13|-78.36;GYE|Guayaquil|-2.16|-79.88;CCS|Caracas|10.60|-66.99;MDE|Medellín|6.16|-75.42;CTG|Cartagena|10.44|-75.51;CUZ|Cusco|-13.54|-71.94;LPB|La Paz|-16.51|-68.19;ASU|Asunción|-25.24|-57.52;MVD|Montevideo|-34.84|-56.03;BSB|Brasília|-15.87|-47.92;SSA|Salvador|-12.91|-38.33;REC|Recife|-8.13|-34.92;POA|Porto Alegre|-29.99|-51.17;CHC|Christchurch|-43.49|172.53;WLG|Wellington|-41.33|174.81;ZQN|Queenstown|-45.02|168.74;ADL|Adelaide|-34.95|138.53;OOL|Gold Coast|-28.16|153.50;CNS|Cairns|-16.89|145.76;CBR|Canberra|-35.31|149.19;DRW|Darwin|-12.41|130.88;NAN|Nadi|-17.76|177.44;PPT|Papeete|-17.56|-149.61;POM|Port Moresby|-9.44|147.22;GUM|Guam|13.48|144.80'.split(';').forEach(s=>{const p=s.split('|');AP[p[0]]=[p[1],+p[2],+p[3]]});
+Object.entries(AP).sort((a,b)=>a[1][0].localeCompare(b[1][0])).forEach(([k,v])=>{delete AP[k];AP[k]=v});
+const AL=["Royal Jordanian","Emirates","Turkish Airlines","Qatar Airways","Lufthansa","Pegasus"];
+const CARS=[["Economy","Hyundai Accent",28],["Compact","Kia Ceed",34],["Compact SUV","Nissan Qashqai",48],["SUV","Toyota RAV4",62],["Premium","BMW 5 Series",95],["Van","Hyundai Staria",78]];
+const HN=["Grand","Palace","Garden Inn","Skyline","Old Town House","Harbour"];
+const SORTS={flights:[["price","Cheapest"],["dur","Fastest"],["dep","Earliest departure"]],hotels:[["price","Cheapest"],["rating","Best rated"]],cars:[["price","Cheapest"]]};
+const $=id=>document.getElementById(id);
+let tab='flights',items=[];
+const PAGES={flights:['Go somewhere worth the trip','Search flights from your city, compare prices, and book in a few taps.','Celena Tours'],hotels:['Stay somewhere you’ll remember','Compare hotels by price and guest score, then book in a few taps.','Hotels · Celena Tours'],cars:['Pick up the keys, skip the queue','Compare rental cars by type and price, then book in a few taps.','Car rental · Celena Tours']};
+
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,A=AP[a],B=AP[b];const h=Math.sin(r(B[1]-A[1])/2)**2+Math.cos(r(A[1]))*Math.cos(r(B[1]))*Math.sin(r(B[2]-A[2])/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function rng(s){let h=1779033703;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const fd=d=>new Date(d+"T00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"});
+
+/* SAMPLE SEARCHES. To go live, replace each function body with a call to your
+   server, which calls Travelport (Galileo) and returns the same fields.
+   Never put API credentials in this page. */
+/* PRICE CALENDAR: lowest one-way fare for each day, shown when you open or hover the date. */
+const pad2=n=>String(n).padStart(2,"0"),MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const isoD=x=>new Date(Date.now()+x*864e5).toISOString().slice(0,10);
+const calS={mo:null,tok:0,live:null,pr:new Map()};
+const sampleFare=(a,b,d)=>{let h=0;for(const c of a+b+d)h=(h*31+c.charCodeAt(0))%997;return 95+h%170};
+async function dayFare(a,b,d){
+  const k=a+b+d;if(calS.pr.has(k))return calS.pr.get(k);
+  let v;
+  if(calS.live===false)v=sampleFare(a,b,d);
+  else try{
+    const r=await fetch("/api/lowest?"+new URLSearchParams({from:a,to:b,date:d}));
+    if(!(r.headers.get("content-type")||"").includes("json"))throw 0;
+    const j=await r.json();if(!r.ok)throw 0;calS.live=true;v=j.price;
+  }catch(e){if(calS.live!==true){calS.live=false;v=sampleFare(a,b,d)}}
+  if(v!==undefined)calS.pr.set(k,v);return v;
+}
+function drawCal(){
+  const c=$("cal"),[y,m]=calS.mo,a=$("f-from").value,b=$("f-to").value,sel=$("f-date").value,today=isoD(0),
+    dim=new Date(y,m+1,0).getDate(),dow=new Date(y,m,1).getDay(),nowD=new Date(),atMin=y*12+m<=nowD.getFullYear()*12+nowD.getMonth();
+  const vals=[];for(let d=1;d<=dim;d++){const v=calS.pr.get(a+b+y+"-"+pad2(m+1)+"-"+pad2(d));if(typeof v==="number")vals.push(v)}
+  const lo=vals.length?Math.min(...vals):null;
+  let cells="";for(let i=0;i<dow;i++)cells+="<span></span>";
+  for(let d=1;d<=dim;d++){
+    const ds=y+"-"+pad2(m+1)+"-"+pad2(d),past=ds<today,v=calS.pr.get(a+b+ds);
+    const txt=past?"":v===undefined?"…":v===null?"–":"$"+Math.round(v);
+    const tip=past?"":v===undefined?"Loading price…":v===null?"No fares found":"From $"+Math.round(v)+" ("+(calS.live===false?"sample":"1 passenger")+")";
+    cells+=`<button type="button" class="d${ds===sel?" sel":""}${v===lo&&lo!==null?" low":""}" data-d="${ds}" data-tip="${tip}" aria-label="${ds} ${tip}"${past?" disabled":""}>${d}<small>${txt}</small></button>`;
+  }
+  c.innerHTML=`<div class="hd"><button type="button" data-nav="-1" aria-label="Previous month"${atMin?" disabled":""}>&lsaquo;</button><span>${MON[m]} ${y}</span><button type="button" data-nav="1" aria-label="Next month">&rsaquo;</button></div>
+  <div class="g">${["S","M","T","W","T","F","S"].map(x=>`<div class="w">${x}</div>`).join("")}${cells}</div>
+  <div class="ft">${calS.live===false?"Sample prices, not live.":"Lowest one-way fare per day, USD, 1 passenger."} ${esc(a)} to ${esc(b)}.</div>`;
+}
+function loadMonth(){
+  const tok=++calS.tok,[y,m]=calS.mo,a=$("f-from").value,b=$("f-to").value,today=isoD(0),q=[];
+  if(a===b)return;
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const ds=y+"-"+pad2(m+1)+"-"+pad2(d);if(ds>=today&&!calS.pr.has(a+b+ds))q.push(ds)}
+  const worker=async()=>{while(q.length&&tok===calS.tok){await dayFare(a,b,q.shift());if(tok===calS.tok&&!$("cal").hidden)drawCal()}};
+  worker();worker();worker();
+}
+function openCal(){
+  const i=$("f-date"),c=$("cal"),r=i.getBoundingClientRect(),v=i.value||isoD(14);
+  calS.mo=[+v.slice(0,4),+v.slice(5,7)-1];
+  c.hidden=false;c.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+innerWidth-330))+"px";c.style.top=(r.bottom+scrollY+4)+"px";
+  drawCal();loadMonth();
+}
+(()=>{
+  const c=document.createElement("div");c.id="cal";c.className="cal";c.hidden=true;document.body.appendChild(c);
+  $("f-date").addEventListener("click",openCal);
+  $("f-date").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openCal()}});
+  c.addEventListener("click",e=>{
+    const n=e.target.closest("[data-nav]"),d=e.target.closest("[data-d]");
+    if(n){let [y,m]=calS.mo;m+=+n.dataset.nav;if(m<0){m=11;y--}if(m>11){m=0;y++}calS.mo=[y,m];drawCal();loadMonth()}
+    else if(d&&!d.disabled){$("f-date").value=d.dataset.d;c.hidden=true;calS.tok++}
+  });
+  document.addEventListener("click",e=>{if(!c.hidden&&!c.contains(e.target)&&e.target!==$("f-date")){c.hidden=true;calS.tok++}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!c.hidden){c.hidden=true;calS.tok++}});
+  addEventListener("resize",()=>{c.hidden=true;calS.tok++});
+})();
+/* AIRPORT BOXES: type a city, airport name or 3-letter code. Live search through your server, local list as a fallback. */
+const known={},nm=c=>AP[c]?AP[c][0]:(known[c]||c),lbl=c=>c?(AP[c]||known[c]?nm(c)+" ("+c+")":c):"";
+function airportBox(el){
+  const nat=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+  Object.defineProperty(el,"value",{get(){return el.dataset.code||""},set(v){v=String(v||"").toUpperCase();el.dataset.code=v;nat.set.call(el,lbl(v))}});
+  const box=document.createElement("div");box.className="sug";box.hidden=true;document.body.appendChild(box);
+  let tm=0,seq=0,list=[],prev="";
+  const hide=()=>{box.hidden=true},pick=x=>{known[x.code]=x.name;el.value=x.code;hide()};
+  const show=()=>{if(!list.length){hide();return}
+    const r=el.getBoundingClientRect();box.style.left=(r.left+scrollX)+"px";box.style.top=(r.bottom+scrollY+2)+"px";box.style.width=Math.max(r.width,260)+"px";
+    box.innerHTML=list.map((x,i)=>`<button type="button" data-i="${i}"><b>${esc(x.code)}</b> ${esc(x.name)}<small>${esc(x.sub||"")}</small></button>`).join("");box.hidden=false};
+  const local=q=>{q=q.toLowerCase();return Object.entries(AP).filter(([c,v])=>c.toLowerCase().startsWith(q)||v[0].toLowerCase().includes(q)).slice(0,8).map(([c,v])=>({code:c,name:v[0],sub:"Airport"}))};
+  const search=async q=>{const my=++seq;let l;
+    try{const r=await fetch("/api/places?q="+encodeURIComponent(q));if(!(r.headers.get("content-type")||"").includes("json"))throw 0;const j=await r.json();if(!r.ok)throw 0;l=j.places}catch(e){l=local(q)}
+    if(my===seq){list=l;if(document.activeElement===el)show()}};
+  el.addEventListener("focus",()=>{prev=el.dataset.code||"";el.select()});
+  el.addEventListener("input",()=>{const q=nat.get.call(el).trim();el.dataset.code="";clearTimeout(tm);list=[];
+    if(q.length<2){hide();return}tm=setTimeout(()=>search(q),200)});
+  const settle=()=>{clearTimeout(tm);if(el.dataset.code){hide();return}
+    const t=nat.get.call(el).trim(),hit=list.find(x=>x.code.toLowerCase()===t.toLowerCase());
+    if(hit)pick(hit);else if(list.length)pick(list[0]);else if(/^[A-Za-z]{3}$/.test(t))el.value=t;else el.value=prev;
+    hide()};
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();settle()}if(e.key==="Escape")hide()});
+  el.addEventListener("blur",settle);
+  box.addEventListener("mousedown",e=>{e.preventDefault();const b=e.target.closest("button");if(b)pick(list[+b.dataset.i])});
+  addEventListener("resize",hide);
+}
+async function sampleFlights(q){
+  if(!AP[q.from]||!AP[q.to])return [];
+  const r=rng(q.from+q.to+q.date),d=km(q.from,q.to),hubs=["IST","DOH","DXB"].filter(h=>h!==q.from&&h!==q.to),out=[];
+  for(let i=0;i<6;i++){
+    const al=AL[Math.floor(r()*AL.length)],no=100+Math.floor(r()*900),stops=r()<.45?1:0,dur=Math.round(d/800*60+40+(stops?90+r()*90:0)),dep=Math.floor(300+r()*1020),via=hubs[Math.floor(r()*hubs.length)],p=Math.round((d*.07+60+r()*90)*(stops?.85:1)),arr=dep+dur,dy=Math.floor(arr/1440);
+    out.push({price:p*q.pax,dur,dep,seg:[{airline:"",airlineName:al,number:String(no),from:q.from,to:q.to,departs:new Date(new Date(q.date+"T00:00:00Z").getTime()+dep*6e4).toISOString().slice(0,16),arrives:new Date(new Date(q.date+"T00:00:00Z").getTime()+arr*6e4).toISOString().slice(0,16)}],unit:q.pax+" passenger"+(q.pax>1?"s":""),sum:q.from+" to "+q.to+", "+hm(dep)+" to "+hm(arr),
+      main:`<div class="air">${al} ${no}</div><div class="leg"><div class="t">${hm(dep)}</div><div class="line"><span>${Math.floor(dur/60)}h ${dur%60}m</span></div><div class="t">${hm(arr)}${dy?` <small>+${dy}</small>`:""}</div></div><div class="codes"><span>${q.from}</span><span class="${stops?"":"direct"}">${stops?"1 stop in "+via:"Direct"}</span><span>${q.to}</span></div>`});
+  }
+  return out;
+}
+/* LIVE FLIGHTS (Amadeus Travel Builder via your server's /api/flights).
+   If the server is not reachable (for example this page opened on its own),
+   it falls back to the sample results above. */
+const setNote=t=>{const n=document.querySelector(".note");if(n)n.textContent=t};
+async function searchFlights(q){
+  try{
+    const r=await fetch("/api/flights?"+new URLSearchParams({from:q.from,to:q.to,date:q.date,adults:q.pax}),{headers:{Accept:"application/json"}});
+    if(!(r.headers.get("content-type")||"").includes("json"))throw new Error("this page is not running on your server");
+    const j=await r.json();
+    if(!r.ok||!j.offers)throw new Error(j.error||("server answered "+r.status));
+    if(!j.offers.length&&j.stats)setNote("Amadeus answered but gave no usable fares. It returned "+j.stats.received+" offers (currencies: "+(j.stats.currencies.join(", ")||"none")+"; cabins: "+(j.stats.cabins.join(", ")||"none")+"). Only US dollar economy fares are shown.");
+    else{
+      const TR=["ESB","ANK","IST","SAW","ADB","AYT","DLM","BJV","TZX","GZT","ASR","KYA","VAN","ERZ","IZM"],JO=["AMM","ADJ","AQJ"],
+        tj=(TR.includes(q.from)&&JO.includes(q.to))||(JO.includes(q.from)&&TR.includes(q.to)),
+        tk=j.offers.some(o=>o.bounds[0].flights.every(f=>f.airline==="TK"));
+      setNote("Live fares from Amadeus, in USD. Prices can change before ticketing."+(tj?(tk?" Turkish Airlines flights are included.":" Turkish Airlines fares are not shown for this search. Ask us and we will check them for you."):""));
+    }
+    return j.offers.map(o=>{
+      const b=o.bounds[0],fl=b.flights,a=fl[0],z=fl[fl.length-1],al=j.airlines[a.airline]||a.airline,
+        dur=Math.round((new Date(z.arrives)-new Date(a.departs))/6e4),
+        t1=a.departs.slice(11,16),t2=z.arrives.slice(11,16),
+        dy=Math.round((new Date(z.arrives.slice(0,10))-new Date(a.departs.slice(0,10)))/864e5),
+        stops=fl.length-1,via=fl.slice(0,-1).map(x=>x.to).join(", "),
+        dep=+t1.slice(0,2)*60+ +t1.slice(3,5);
+      return{price:o.price,dur,dep,live:true,link:o.deepLink,seg:fl.map(x=>({airline:x.airline,airlineName:j.airlines[x.airline]||x.airline,number:x.number,from:x.from,to:x.to,departs:x.departs,arrives:x.arrives})),unit:q.pax+" passenger"+(q.pax>1?"s":""),sum:q.from+" to "+q.to+", "+t1+" to "+t2,
+        main:`<div class="air">${esc(al)} ${esc(a.airline+a.number)}</div><div class="leg"><div class="t">${t1}</div><div class="line"><span>${Math.floor(dur/60)}h ${dur%60}m</span></div><div class="t">${t2}${dy>0?` <small>+${dy}</small>`:""}</div></div><div class="codes"><span>${esc(a.from)}</span><span class="${stops?"":"direct"}">${stops?stops+" stop"+(stops>1?"s":"")+" in "+esc(via):"Direct"}</span><span>${esc(z.to)}</span></div>`};
+    });
+  }catch(e){setNote("Sample data, not live. Amadeus search did not run: "+e.message+". Check the black server window for details.");return sampleFlights(q)}
+}
+async function searchHotels(q){
+  const r=rng(q.city+q.inn),n=days(q.inn,q.out),out=[];
+  for(let i=0;i<6;i++){
+    const st=3+Math.floor(r()*3),rate=Math.round(40+st*28+r()*45),sc=(7+r()*2.4).toFixed(1),dist=(.3+r()*7).toFixed(1),nm=AP[q.city][0]+" "+HN[i];
+    out.push({price:rate*n,rating:-sc,unit:n+" night"+(n>1?"s":"")+", $"+rate+" a night",sum:nm+", "+fd(q.inn)+" to "+fd(q.out),
+      main:`<div class="name">${nm}</div><div class="air">${"★".repeat(st)} · Guest score ${sc} · ${dist} km from centre</div><div class="codes"><span class="direct">Free cancellation</span><span>${q.guests} guest${q.guests>1?"s":""}</span></div>`});
+  }
+  return out;
+}
+async function searchCars(q){
+  const r=rng(q.city+q.inn),n=days(q.inn,q.out),co=["DesertDrive","CityWheels","Oasis Rent"],out=[];
+  CARS.filter(c=>q.type==="Any"||c[0]===q.type).forEach(c=>{
+    const rate=Math.round(c[2]*(.9+r()*.3));
+    out.push({price:rate*n,unit:n+" day"+(n>1?"s":"")+", $"+rate+" a day",sum:c[1]+", "+AP[q.city][0]+", "+fd(q.inn)+" to "+fd(q.out),
+      main:`<div class="air">${c[0]} · ${co[Math.floor(r()*3)]}</div><div class="name">${c[1]} or similar</div><div class="codes"><span>Pick-up in ${AP[q.city][0]}</span><span class="direct">Unlimited km</span></div>`});
+  });
+  return out;
+}
+
+function render(){
+  const k=$("sort").value,list=[...items].sort((a,b)=>a[k]-b[k]);
+  $("results").innerHTML=list.length?list.map(f=>`<div class="ticket"><div class="main">${f.main}</div><div class="stub"><div class="price">$${f.price}<small>${f.unit}</small></div><button class="pick" data-i="${items.indexOf(f)}" type="button">Select</button></div></div>`).join(""):'<div class="empty">No results for these choices.</div>';
+}
+const msg=t=>{$("results").innerHTML=`<div class="empty">${t}</div>`;$("bar").hidden=true};
+async function run(t){
+  let q,fn,title;
+  if(t==="flights"){q={from:$("f-from").value,to:$("f-to").value,date:$("f-date").value,pax:+$("f-pax").value};
+    if(!q.from||!q.to)return msg("Type a city or airport in both From and To.");if(q.from===q.to)return msg("Choose two different airports.");if(!q.date)return msg("Pick a departure date to search.");
+    fn=searchFlights;title=nm(q.from)+" to "+nm(q.to)+", "+fd(q.date)}
+  else if(t==="hotels"){q={city:$("h-city").value,guests:+$("h-guests").value,inn:$("h-in").value,out:$("h-out").value};
+    if(!q.inn||!q.out||days(q.inn,q.out)<1)return msg("Pick a check-in date and a later check-out date.");
+    fn=searchHotels;title="Hotels in "+AP[q.city][0]+", "+fd(q.inn)+" to "+fd(q.out)}
+  else{q={city:$("c-city").value,type:$("c-type").value,inn:$("c-in").value,out:$("c-out").value};
+    if(!q.inn||!q.out||days(q.inn,q.out)<1)return msg("Pick a pick-up date and a later return date.");
+    fn=searchCars;title="Cars in "+AP[q.city][0]+", "+fd(q.inn)+" to "+fd(q.out)}
+  if(t!=="flights")setNote("Sample data: these results and prices are made up. Live Galileo fares come once your Travelport access is approved.");
+  $("results").innerHTML='<div class="empty">Searching…</div>';
+  try{items=await fn(q)}catch(e){return msg("The search failed. Try again in a moment.")}
+  $("title").textContent=title;
+  $("sort").innerHTML=SORTS[t].map(s=>`<option value="${s[0]}">${s[1]}</option>`).join("");
+  $("bar").hidden=false;render();
+}
+function setTab(t){
+  tab=t;items=[];$('bar').hidden=true;$('results').innerHTML='';const P=PAGES[t];document.querySelector('h1').textContent=P[0];document.querySelector('.lead').textContent=P[1];document.title=P[2];window.scrollTo(0,0);
+  ["flights","hotels","cars"].forEach(x=>{$("p-"+x).hidden=x!==t;x===t?$('tab-'+x).setAttribute('aria-current','page'):$('tab-'+x).removeAttribute('aria-current')});
+}
+const COMM=0.03,money=n=>'$'+n.toFixed(2);
+const luhn=s=>{let t=0,a=false;for(let i=s.length-1;i>=0;i--){let d=+s[i];if(a){d*=2;if(d>9)d-=9}t+=d;a=!a}return s.length>=13&&t%10===0};
+const PM={card:'Credit or debit card',cliq:'CliQ instant transfer',bank:'Bank transfer',office:'Pay at our office'};
+function book(f){
+  const d=$("dlg"),isF=tab==="flights";
+  d.innerHTML=`<h3>${isF?"Passenger":"Guest"} details</h3><div class="air">${f.sum}, ${money(f.price)} before fees</div>
+  <div class="row"><label class="air">Full name${isF?" (as on passport)":""}<input id='pn' autocomplete='name' value='${esc(user&&user.name)}'></label>
+  <label class="air">Email<input id='pe' type='email' autocomplete='email' value='${esc(user&&user.email)}'></label></div>
+  <div class="err" id="pr"></div>
+  <div class="actions"><button class="ghost" id="cx" type="button">Cancel</button><button class="pick" id="ok" type="button">Continue to payment</button></div>`;
+  d.showModal();
+  $("cx").onclick=()=>d.close();
+  $("ok").onclick=()=>{
+    const n=$("pn").value.trim(),e=$("pe").value.trim();
+    if(n.length<3){$("pr").textContent="Enter the full name.";return}
+    if(!/^\S+@\S+\.\S+$/.test(e)){$("pr").textContent="Enter a valid email address.";return}
+    pay(f,n,e);
+  };
+}
+function pay(f,n,e){
+  const d=$("dlg"),base=f.price,fee=Math.round(base*COMM*100)/100,tot=Math.round((base+fee)*100)/100,ref="CEL"+Math.random().toString(36).slice(2,6).toUpperCase();
+  d.innerHTML=`<h3>Payment</h3><div class="air">${f.sum}</div>
+  <div class="sum"><div><span>Booking price</span><span>${money(base)}</span></div><div><span>Celena Tours service fee (3%)</span><span>${money(fee)}</span></div><div class="tot"><span>Total to pay</span><span>${money(tot)}</span></div></div>
+  <div class="pm" role="radiogroup" aria-label="Payment method">${Object.entries(PM).map(([k,v],i)=>`<label><input type="radio" name="pm" value="${k}"${i?'':' checked'}>${v}</label>`).join('')}</div>
+  <div id="pp"></div><div class="err" id="pr"></div>
+  <div class="actions"><button class="ghost" id="bk" type="button">Back</button><button class="pick" id="pay" type="button"></button></div>`;
+  const method=()=>d.querySelector('input[name=pm]:checked').value;
+  const panel=()=>{const m=method();
+    $("pay").textContent=m==="card"?"Pay "+money(tot):"Reserve and get instructions";
+    $("pp").innerHTML=m==="card"?`<div class="warn">Demo mode: no real payment is taken. Please do not enter a real card number.</div><div class="pm2"><label class="air">Name on card<input id="cn" autocomplete="off"></label><label class="air">Card number<input id="cc" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="4242 4242 4242 4242"></label><div class="two"><label class="air">Expiry (MM/YY)<input id="cx2" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="08/29"></label><label class="air">CVV<input id="cv" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></label></div></div>`
+    :m==="cliq"?`<div class="warn">Send ${money(tot)} by CliQ to the alias <b>[YOUR-CLIQ-ALIAS]</b> and write <b>${ref}</b> in the note. We hold the booking for 24 hours. (Alias is a placeholder for the agency to fill in.)</div>`
+    :m==="bank"?`<div class="warn">Transfer ${money(tot)} to <b>[Bank name]</b>, IBAN <b>[YOUR-IBAN]</b>, and quote <b>${ref}</b>. We hold the booking for 24 hours. (Bank details are placeholders for the agency to fill in.)</div>`
+    :`<div class="warn">Pay ${money(tot)} in cash or by card at the Celena Tours office within 48 hours and quote <b>${ref}</b>. (Office address to be added by the agency.)</div>`;
+    $("pr").textContent="";};
+  d.querySelectorAll('input[name=pm]').forEach(r=>r.onchange=panel);panel();
+  $("bk").onclick=()=>book(f);
+  $("pay").onclick=()=>{
+    const m=method(),err=t=>{$("pr").textContent=t};
+    if(m==="card"){
+      const num=$("cc").value.replace(/\s/g,""),ex=$("cx2").value.trim(),cv=$("cv").value.trim(),mm=+ex.slice(0,2),yy=+ex.slice(3,5);
+      if($("cn").value.trim().length<3)return err("Enter the name on the card.");
+      if(!/^\d+$/.test(num)||!luhn(num))return err("That card number does not look valid.");
+      if(!/^\d\d\/\d\d$/.test(ex)||mm<1||mm>12||(2000+yy)*12+mm<new Date().getFullYear()*12+new Date().getMonth()+1)return err("Enter a valid expiry date, like 08/29.");
+      if(!/^\d{3,4}$/.test(cv))return err("Enter the 3 or 4 digit CVV.");
+    }
+    $("pay").disabled=true;$("pay").textContent="Processing…";
+    setTimeout(()=>{
+      const status=m==="card"?"Paid":"Awaiting payment";
+      saveBooking({ref,kind:tab,trip:f.sum,details:f.seg||null,base,fee,total:tot,method:m,status,date:new Date().toISOString(),name:n,email:(user&&user.email)||e});
+      d.innerHTML=`<h3>${m==="card"?"Payment received":"Booking reserved"}</h3><div class="ref">${ref}</div><p class="air" id="who"></p>
+      <div class="sum"><div><span>Booking price</span><span>${money(base)}</span></div><div><span>Service fee (3%)</span><span>${money(fee)}</span></div><div class="tot"><span>Total</span><span>${money(tot)}</span></div><div><span>Method</span><span>${PM[m]}</span></div><div><span>Status</span><span>${status}</span></div></div>
+      <p class="air">This is a sample booking: no money was taken and no ticket was issued.</p>${user?"":`<p class="air">Log in or sign up before you book to keep this in your booking history.</p>`}
+      <div class="actions"><button class="pick" id="done" type="button">Done</button></div>`;
+      $("who").textContent=n+" · "+e;$("done").onclick=()=>d.close();
+    },900);
+  };
+}
+/* SAMPLE ACCOUNTS: kept in this browser only, passwords are never stored. Real accounts need a server. */
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let user=store.get('celena-user'),serverMode=false;
+async function api(path,method,body){
+  try{
+    const r=await fetch(path,{method:method||"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
+    if(!(r.headers.get("content-type")||"").includes("json"))return null;
+    return{ok:r.ok,status:r.status,json:await r.json()};
+  }catch(e){return null}
+}
+const fmtDay=i=>i?new Date(i).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"";
+function drawAuth(){
+  $('auth').innerHTML=user?`<button id='hi' type='button' title='My profile'></button><button id='lo' type='button'>Log out</button>`:`<button id='li' type='button'>Log in</button><button class='solid' id='su' type='button'>Sign up</button>`;
+  if(user){$('hi').textContent='Hi, '+user.name.split(' ')[0];$('hi').onclick=profileBox;
+    $('lo').onclick=async()=>{if(user.server)await api('/api/logout','POST');user=null;store.set('celena-user',null);drawAuth()}}
+  else{$('li').onclick=()=>authBox('login');$('su').onclick=()=>authBox('signup')}
+}
+function authBox(mode){
+  const d=$('dlg'),up=mode==='signup',today=new Date().toISOString().slice(0,10);
+  d.innerHTML=`<h3>${up?'Create your account':'Log in'}</h3>${serverMode?'':`<div class='air'>Demo mode: accounts stay in this browser only and passwords are not checked.</div>`}<div class='row'>${up?`<label class='air'>Full name (as on your passport)<input id='an' autocomplete='name'></label><label class='air'>Date of birth<input id='ad' type='date' max='${today}' autocomplete='bday'></label><label class='air'>Phone (optional)<input id='aph' type='tel' autocomplete='tel'></label>`:''}<label class='air'>Email<input id='ae' type='email' autocomplete='email'></label><label class='air'>Password (8 or more characters)<input id='ap' type='password' autocomplete='${up?'new-password':'current-password'}'></label></div><div class='err' id='ar'></div><div class='actions'><button class='ghost' id='aw' type='button'>${up?'I have an account':'Create an account'}</button><button class='ghost' id='ax' type='button'>Cancel</button><button class='pick' id='ak' type='button'>${up?'Sign up':'Log in'}</button></div>`;
+  d.showModal();
+  $('ax').onclick=()=>d.close();$('aw').onclick=()=>authBox(up?'login':'signup');
+  $('ak').onclick=async()=>{
+    const e=$('ae').value.trim().toLowerCase(),p=$('ap').value,n=up?$('an').value.trim():'',dob=up?$('ad').value:'',ph=up?$('aph').value.trim():'',err=m=>{$('ar').textContent=m};
+    if(up&&n.length<2)return err('Enter your full name.');
+    if(up&&!dob)return err('Enter your date of birth.');
+    if(!/^\S+@\S+\.\S+$/.test(e))return err('Enter a valid email address.');
+    if(p.length<8)return err('Use a password of 8 or more characters.');
+    if(serverMode){
+      $('ak').disabled=true;
+      const r=await api(up?'/api/signup':'/api/login','POST',up?{name:n,email:e,password:p,dob,phone:ph}:{email:e,password:p});
+      $('ak').disabled=false;
+      if(!r)return err('Could not reach the server. Try again.');
+      if(!r.ok)return err(r.json.error||'Something went wrong.');
+      user={...r.json.user,server:true};d.close();drawAuth();return;
+    }
+    const acc=store.get('celena-accounts')||[],found=acc.find(a=>a.email===e);
+    if(up){
+      if(found)return err('That email already has an account. Log in instead.');
+      const a={name:n,email:e,dob,phone:ph,customerNo:'CT-'+Math.floor(1e7+Math.random()*9e7)};acc.push(a);store.set('celena-accounts',acc);user=a;
+    }else{if(!found)return err('No account with that email. Sign up first.');user=found}
+    store.set('celena-user',user);d.close();drawAuth();
+  };
+}
+function histHTML(list){
+  if(!list.length)return 'No bookings yet.';
+  const tag={flights:'Flight',hotels:'Hotel',cars:'Car'};
+  return list.map(b=>{
+    const sg=(b.details||[]).map(s=>`<div class="seg">${esc(s.airlineName||'')} ${esc((s.airline||'')+(s.number||''))}: ${esc(s.from)} ${esc((s.departs||'').slice(11,16))} to ${esc(s.to)} ${esc((s.arrives||'').slice(11,16))}</div>`).join('');
+    const dd=b.details&&b.details[0]&&b.details[0].departs?esc(b.details[0].departs.slice(0,10)):'';
+    return `<div class="bk"><div class="bt"><b>${esc(b.ref)} <small>${esc(tag[b.kind]||'')}</small></b><span class="badge">${esc(b.status)}</span></div><div>${esc(b.trip)}</div>${dd?`<div>Departs ${dd}</div>`:''}${sg}<div>Booked ${esc(fmtDay(b.date))}, total ${esc(money(+b.total||0))} (${esc(PM[b.method]||b.method||'')})</div></div>`;
+  }).join('');
+}
+async function profileBox(){
+  const d=$('dlg');
+  if(!user.customerNo&&!user.server){user.customerNo='CT-'+Math.floor(1e7+Math.random()*9e7);const a=store.get('celena-accounts')||[],i=a.findIndex(x=>x.email===user.email);if(i>=0){a[i]=user;store.set('celena-accounts',a)}store.set('celena-user',user)}
+  d.innerHTML=`<h3>My profile</h3><div class='cno'>Customer number <b id='pno'></b></div><div class='row'><label class='air'>Full name<input id='pn2' disabled></label><label class='air'>Date of birth<input id='pd2' disabled></label><label class='air'>Email<input id='pe2' type='email' autocomplete='email'></label><label class='air' id='pwrow' hidden>Current password (needed to change your email)<input id='ppw' type='password' autocomplete='current-password'></label><label class='air'>Phone<input id='pph' type='tel' autocomplete='tel'></label></div><div class='air'>To change your name or date of birth, please contact us. They must match your passport.</div><div class='err' id='pr2'></div><div class='ok' id='po2'></div><div class='actions'><button class='ghost' id='pc' type='button'>Close</button><button class='pick' id='ps' type='button'>Save changes</button></div><h3 class='hh'>Booking history</h3><div id='hist' class='air'>Loading…</div><div class='del'><button class='ghost' id='pdl' type='button'>Delete my account</button><div id='pdw' hidden>${serverMode?`<label class='air'>Enter your password to confirm<input id='pdp' type='password' autocomplete='current-password'></label>`:`<div class='air'>This removes your demo account and bookings from this browser.</div>`}<button class='pick' id='pdc' type='button'>Yes, delete everything</button></div></div>`;
+  d.showModal();
+  $('pno').textContent=user.customerNo||'';$('pn2').value=user.name||'';$('pd2').value=user.dob||'';$('pe2').value=user.email||'';$('pph').value=user.phone||'';
+  $('pc').onclick=()=>d.close();
+  $('pe2').oninput=()=>{$('pwrow').hidden=!(user.server&&$('pe2').value.trim().toLowerCase()!==user.email)};
+  $('ps').onclick=async()=>{
+    const e=$('pe2').value.trim().toLowerCase(),ph=$('pph').value.trim(),err=m=>{$('pr2').textContent=m;$('po2').textContent=''};
+    if(!/^\S+@\S+\.\S+$/.test(e))return err('Enter a valid email address.');
+    if(user.server){
+      const r=await api('/api/me','PATCH',{email:e,phone:ph,currentPassword:$('ppw').value});
+      if(!r)return err('Could not reach the server.');
+      if(!r.ok)return err(r.json.error||'Could not save.');
+      user={...r.json.user,server:true};
+    }else{
+      const acc=store.get('celena-accounts')||[],i=acc.findIndex(a=>a.email===user.email),old=user.email;
+      if(e!==old&&acc.some(a=>a.email===e))return err('That email is already used by another account.');
+      user={...user,email:e,phone:ph};if(i>=0)acc[i]=user;store.set('celena-accounts',acc);store.set('celena-user',user);
+      store.set('celena-bookings',(store.get('celena-bookings')||[]).map(b=>b.email===old?{...b,email:e}:b));
+    }
+    $('pr2').textContent='';$('po2').textContent='Saved.';$('pwrow').hidden=true;$('ppw').value='';drawAuth();
+  };
+  $('pdl').onclick=()=>{$('pdw').hidden=false;$('pdl').hidden=true};
+  $('pdc').onclick=async()=>{
+    const err=m=>{$('pr2').textContent=m};
+    if(user.server){
+      const r=await api('/api/me','DELETE',{password:$('pdp').value});
+      if(!r)return err('Could not reach the server.');
+      if(!r.ok)return err(r.json.error||'Could not delete.');
+    }else{
+      const em=user.email;store.set('celena-accounts',(store.get('celena-accounts')||[]).filter(a=>a.email!==em));
+      store.set('celena-bookings',(store.get('celena-bookings')||[]).filter(b=>b.email!==em));
+    }
+    user=null;store.set('celena-user',null);d.close();drawAuth();
+  };
+  let list=[];
+  if(user.server){const r=await api('/api/bookings');list=r&&r.ok?r.json.bookings:[]}
+  else list=(store.get('celena-bookings')||[]).filter(b=>b.email===user.email).reverse();
+  if($('hist'))$('hist').innerHTML=histHTML(list);
+}
+function saveBooking(rec){
+  if(user&&user.server){api('/api/bookings','POST',rec);return}
+  const all=store.get('celena-bookings')||[];all.push(rec);store.set('celena-bookings',all.slice(-50));
+}
+api('/api/me').then(r=>{if(!r)return;serverMode=true;user=r.ok?{...r.json.user,server:true}:null;drawAuth()});
+/* AI CHAT: runs on the viewer's Claude through the page's sample capability. */
+let sampleFn=null,busy=false,curId='trip';const ST={};
+const AG={
+ trip:{name:'Trip planner',greet:'Tell me where you’re thinking of going, for how long and what you enjoy, and I’ll sketch a trip.',sys:'Your role: trip planner. Suggest destinations and day-by-day itineraries from the customer’s interests, budget and dates. Ask one short question at a time if you need more detail. When a plan firms up, suggest switching to the Flights or Hotels and cars assistant to search.',tools:[]},
+ flights:{name:'Flights',greet:'Give me a route and a date and I’ll search flights for you.',sys:'Your role: flight finder. Use the search_flights tool whenever you have origin, destination and date, and ask for any that is missing. Summarize the results briefly and say the full list is on the page.',tools:['search_flights']},
+ stay:{name:'Hotels and cars',greet:'Tell me the city and your dates and I’ll find hotels or rental cars.',sys:'Your role: hotel and car rental finder. Use search_hotels or search_cars when you have the city and dates, and ask for any that is missing. Summarize the results briefly and say the full list is on the page.',tools:['search_hotels','search_cars']},
+ info:{name:'Travel info',greet:'Ask me about baggage, packing, airports, seasons or what to expect when travelling.',sys:'Your role: general travel information. Share practical, widely applicable tips. For visas, entry rules, health requirements and airline policies, give only general guidance and tell the customer to confirm with the agency, the embassy or the airline, because rules change.',tools:[]},
+ help:{name:'Booking help',greet:'Ask me how to search, book or create an account on this site.',sys:'Your role: booking help for this website. The top menu has Flights, Hotels and Car rental; choose Select on a result, then enter a name and email to confirm; Sign up and Log in are at the top. All results and bookings are samples for now: nothing is charged or ticketed. For real payments, tickets, changes or refunds, say the agency will handle it.',tools:[]},
+ cmo:{name:'AI CMO (marketing)',greet:'I’m the Celena Tours marketing chief. Tell me a goal, season or destination and I’ll draft a campaign: offers, social posts, emails, ad copy and a weekly plan.',sys:'Your role: AI chief marketing officer for Celena Tours. Create practical marketing for an online travel agency selling flights, hotels and car rentals: campaign ideas, offer and bundle concepts, social posts, email and WhatsApp messages, ad headlines, SEO keywords, landing page copy and a simple weekly content calendar. Ask one short question about goal, audience or budget if needed, otherwise give a concrete draft. Use the site’s airport codes and sample data only as examples, never invent real prices, discounts or deadlines, and mark any figures as placeholders for the agency to confirm. You may use up to 200 words and simple line breaks, but no markdown symbols.',tools:[]}
+};
+const cur=()=>ST[curId]||(ST[curId]={id:curId,hist:[],log:[]});
+const intIn=(v,lo,hi)=>String(Math.min(hi,Math.max(lo,Math.round(v||lo))));
+const top3=()=>[...items].sort((x,y)=>x.price-y.price).slice(0,3).map(f=>({option:f.sum,total_usd:f.price,for:f.unit}));
+const HC_TOOLS=[
+ {name:'search_hotels',description:'Search sample hotels on the Celena Tours site and show them to the customer. Returns the three cheapest.',inputSchema:{type:'object',properties:{city:{type:'string',description:'IATA code of the city airport'},checkin:{type:'string',description:'YYYY-MM-DD'},checkout:{type:'string',description:'YYYY-MM-DD'},guests:{type:'number'}},required:['city','checkin','checkout']},execute:async a=>{
+  if(!AP[a.city])throw new Error('Unknown city code');
+  $('h-city').value=a.city;$('h-in').value=a.checkin;$('h-out').value=a.checkout;$('h-guests').value=intIn(a.guests,1,6);
+  setTab('hotels');try{location.hash='hotels'}catch(x){}
+  await run('hotels');return top3();}},
+ {name:'search_cars',description:'Search sample rental cars on the Celena Tours site and show them to the customer. Returns the three cheapest.',inputSchema:{type:'object',properties:{city:{type:'string',description:'IATA code of the city airport'},pickup:{type:'string',description:'YYYY-MM-DD'},dropoff:{type:'string',description:'YYYY-MM-DD'},type:{type:'string',description:'Any, Economy, Compact, Compact SUV, SUV, Premium or Van'}},required:['city','pickup','dropoff']},execute:async a=>{
+  if(!AP[a.city])throw new Error('Unknown city code');
+  $('c-city').value=a.city;$('c-in').value=a.pickup;$('c-out').value=a.dropoff;$('c-type').value=['Economy','Compact','Compact SUV','SUV','Premium','Van'].includes(a.type)?a.type:'Any';
+  setTab('cars');try{location.hash='cars'}catch(x){}
+  await run('cars');return top3();}}
+];
+const toolsFor=(A,base)=>base.concat(HC_TOOLS).filter(t=>AG[A.id].tools.includes(t.name));
+function showAgent(){$('msgs').innerHTML='';addMsg('a',AG[curId].greet);cur().log.forEach(m=>addMsg(m.cls,m.text));$('cag').value=curId}
+const SYS=()=>`You are the travel assistant for Celena Tours, an online travel agency. Help customers with destination ideas, trip planning, baggage, visas and packing in a friendly, brief way (under 120 words, plain text, no markdown). Airport codes on this site: ${Object.keys(AP).join(', ')}. Today is ${new Date().toISOString().slice(0,10)}. Fares on this site are sample data, so say so when quoting prices, and never promise availability, visa rules or refunds: tell customers to confirm those with the agency. If a question is outside travel, politely steer back to travel.`;
+function addMsg(cls,text){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+async function sendChat(){
+  const q=$('cq').value.trim();if(!q||busy||!sampleFn)return;
+  const A=cur();$('cq').value='';addMsg('u',q);A.hist.push({role:'user',content:q});A.log.push({cls:'u',text:q});
+  const input=A.hist.map((m,i)=>i===0?{role:m.role,content:'[Instructions] '+SYS()+' '+AG[A.id].sys+' [Customer] '+m.content}:m);
+  const el=addMsg('a','…');busy=true;
+  try{
+    const r=await sampleFn(input,{cache:false,onText:({text})=>{el.textContent=text;$('msgs').scrollTop=1e9},tools:toolsFor(A,[{name:'search_flights',description:'Search sample flights on the Celena Tours site and show the results to the customer. Returns the three cheapest.',inputSchema:{type:'object',properties:{from:{type:'string',description:'IATA code'},to:{type:'string',description:'IATA code'},date:{type:'string',description:'YYYY-MM-DD'},passengers:{type:'number'}},required:['from','to','date']},execute:async a=>{
+      if(!AP[a.from]||!AP[a.to]||a.from===a.to)throw new Error('Unknown or identical airports');
+      $('f-from').value=a.from;$('f-to').value=a.to;$('f-date').value=a.date;$('f-pax').value=String(Math.min(6,Math.max(1,Math.round(a.passengers||1))));
+      setTab('flights');try{location.hash='flights'}catch(x){}
+      await run('flights');
+      return [...items].sort((x,y)=>x.price-y.price).slice(0,3).map(f=>({trip:f.sum,total_usd:f.price,for:f.unit}));
+    }}])});
+    el.textContent=r.text;A.hist.push({role:'assistant',content:r.text});A.log.push({cls:'a',text:r.text});
+  }catch(e){
+    el.textContent=e&&e.code==='not_granted'?'Chat needs your permission to run. Tap Send again and allow it.':e&&e.code==='rate_limited'?'Too many messages at once. Please wait a moment and try again.':'Sorry, the assistant couldn’t answer just now. Please try again.';
+    A.hist.pop();A.log.pop();
+  }
+  busy=false;
+}
+(function init(){
+  const city=Object.entries(AP).map(([c,v])=>`<option value="${c}">${v[0]}</option>`).join("");
+  airportBox($("f-from"));airportBox($("f-to"));$("f-from").value="AMM";$("f-to").value="DXB";
+  $("h-city").innerHTML=city;$("c-city").innerHTML=city;
+  const num=[1,2,3,4,5,6].map(n=>`<option value="${n}">${n}</option>`).join("");
+  $("f-pax").innerHTML=num;$("h-guests").innerHTML=num;
+  $("c-type").innerHTML='<option>Any</option>'+[...new Set(CARS.map(c=>c[0]))].map(c=>`<option>${c}</option>`).join("");
+  const iso=x=>new Date(Date.now()+x*864e5).toISOString().slice(0,10);
+  ["f-date","h-in","h-out","c-in","c-out"].forEach(id=>$(id).min=iso(0));
+  $("f-date").value=iso(14);$("h-in").value=iso(14);$("h-out").value=iso(17);$("c-in").value=iso(14);$("c-out").value=iso(18);
+  document.querySelector('.menu').onclick=e=>{const b=e.target.closest("button");if(b){setTab(b.dataset.t);try{location.hash=b.dataset.t}catch(x){}}};
+  document.querySelectorAll(".go").forEach(b=>b.onclick=()=>run(b.dataset.run));
+  $('sort').onchange=render;drawAuth();
+  if(window.claude&&claude.use){claude.use('sample').then(s=>{if(!s)return;sampleFn=s;$('cfab').hidden=false;showAgent()}).catch(()=>{})}
+  $('cfab').onclick=()=>{const c=$('chat');c.hidden=!c.hidden;if(!c.hidden)$('cq').focus()};
+  $('cclose').onclick=()=>{$('chat').hidden=true};
+  $('cag').innerHTML=Object.entries(AG).map(([k,v])=>`<option value='${k}'>${v.name}</option>`).join('');$('cag').onchange=()=>{curId=$('cag').value;showAgent()};$('csend').onclick=sendChat;$('cq').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1),t=PAGES[h]?h:'flights';if(t!==tab)setTab(t)});setTab(PAGES[location.hash.slice(1)]?location.hash.slice(1):'flights');
+  $("swap").onclick=()=>{const a=$("f-from").value;$("f-from").value=$("f-to").value;$("f-to").value=a};
+  $("results").onclick=e=>{const b=e.target.closest(".pick");if(b)book(items[+b.dataset.i])};
+})();
+</script>
+</body>
+</html>
